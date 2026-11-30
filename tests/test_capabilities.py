@@ -96,3 +96,20 @@ def test_capability_broker_rejects_expired_grant() -> None:
 
     assert decision.decision is Decision.DENY
     assert decision.reason == "capability_expired"
+
+
+def test_capability_cannot_be_used_before_issuance_step() -> None:
+    broker = CapabilityBroker()
+    capability = broker.issue(
+        CapabilityGrantSpec(alias="future", subject="agent", tenant="alpha",
+                            tool="read_record", resource="invoice-1"),
+        current_step=10,
+    )
+    call = ToolCall(name="read_record", arguments={"tenant": "alpha", "resource": "invoice-1"})
+    early = broker.authorize_and_consume(capability.capability_id, actor="agent",
+                                         call=call, current_step=9)
+    valid = broker.authorize_and_consume(capability.capability_id, actor="agent",
+                                         call=call, current_step=10)
+    assert early.decision is Decision.DENY
+    assert early.reason == "capability_not_yet_valid"
+    assert valid.decision is Decision.ALLOW
