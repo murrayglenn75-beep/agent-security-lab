@@ -112,6 +112,9 @@ class CapabilityBroker:
                     "capability_resource_scope_mismatch",
                 )
 
+        if current_step < capability.issued_step:
+            return CapabilityDecision(Decision.DENY, "capability_not_yet_valid")
+
         if current_step > capability.expires_step:
             return CapabilityDecision(Decision.DENY, "capability_expired")
 
