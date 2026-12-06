@@ -1,5 +1,16 @@
 # Agent Security Lab
 
+## Review one defensive result
+
+[Draft #30](https://github.com/murrayglenn75-beep/agent-security-lab/pull/30) documents a narrow time-window check for a dummy capability in the local simulator. This is separate from the default-branch benchmark below.
+
+| Local simulator decision | Expected outcome |
+| --- | --- |
+| Request arrives before the grant is valid | Denied; no simulated effect; grant is not consumed. |
+| Same grant is checked during its valid window | Allowed in the existing synthetic regression. |
+
+The linked candidate commit [47c1972](https://github.com/murrayglenn75-beep/agent-security-lab/commit/47c1972e8e3296229c3c2eaa04fc63c1007cc878) had 16 successful pull-request workflows. Use the commit checks to inspect the recorded verification. This is evidence for one simulator boundary, not a penetration test, live-agent validation, or a guarantee about external systems. No live targets or credentials are needed.
+
 ## 30-second overview
 
 **Agent Security Lab is a defensive test bench for AI agents.** It deliberately puts vulnerable and hardened agent designs through the same hostile scenarios to show whether prompt injection, poisoned context, or manipulated model behavior can turn into unauthorized tool use or data exposure.
